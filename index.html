@@ -20,6 +20,7 @@
     <button id="btn-view" type="button">視角：全景</button>
     <button id="btn-speed" type="button">速度：一般</button>
     <button id="btn-sound" type="button">音效：開</button>
+    <button id="btn-board" type="button">留言板</button>
     <button id="btn-log" type="button">快報</button>
     <button id="btn-help" type="button">玩法</button>
     <button id="btn-restart" type="button">重新開局</button>
@@ -46,6 +47,19 @@
   <div id="actions" class="actions"></div>
 </section>
 
+<aside id="board-panel" class="board-panel" aria-label="街坊留言板" hidden>
+  <header><h2>街坊留言板</h2><button id="board-close" type="button" aria-label="關閉留言板">✕</button></header>
+  <ol id="board-list"></ol>
+  <p id="board-status" role="status"></p>
+  <form id="board-form">
+    <input id="board-name" type="text" maxlength="12" placeholder="大名" aria-label="大名" required>
+    <textarea id="board-text" maxlength="100" rows="2" placeholder="想跟街坊說什麼？（最多 100 字）" aria-label="留言內容" required></textarea>
+    <input id="board-website" class="trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary" type="submit">貼上去</button>
+    <small>留言會公開顯示，請不要填電話、地址等個人資料。</small>
+  </form>
+</aside>
+
 <div id="overlay" class="overlay" hidden>
   <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
 </div>
@@ -56,6 +70,7 @@
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="scene.js"></script>
+<script src="board.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

@@ -114,7 +114,8 @@
       (owner ? `目前是 ${owner.name} 的${D.LEVELS[land.level]}，租金 $${game.rentOf(i)}。` : '還沒有主人。');
   }
 
-  function onPick({ npc, tile }) {
+  function onPick({ npc, tile, board }) {
+    if (board) return window.AMO_BOARD.open();
     if (!game || !idle) return;
     if (npc) talk(npc, rand(D.NPCS[npc].lines), true);
     else talk('landlady', tileInfo(tile));
@@ -217,6 +218,7 @@
     <li>經過阿默本店領薪水 $2000，外加各店營業額。</li>
     <li>資產達到目標、而且至少有一間旗艦店，就是<b>蛋糕大亨</b>。</li>
     <li>拖曳可轉視角，滾輪或雙指縮放；擲骰前可以點街坊聊天、點格子看資訊。</li>
+    <li>棋盤中間的「街坊留言板」隨時可以點開留言。</li>
   </ul>`;
 
   async function start() {
@@ -242,6 +244,7 @@
       const playerName = $('name').value.trim() || '小默';
       const playerColor = document.querySelector('input[name=color]:checked').value;
       $('overlay').hidden = true;
+      window.AMO_BOARD.setName(playerName);
       game = createGame({
         ui, playerName, playerColor,
         playerLook: { skin: '#F4CDAE', hair: '#4a2c22', style: 'short', hat: 'chef' },
@@ -283,7 +286,7 @@
     scene.cheer(talkingId);
   };
   addEventListener('keydown', e => {
-    if ((e.code === 'Space' || e.code === 'Enter') && keyAction && $('overlay').hidden && e.target === document.body) {
+    if ((e.code === 'Space' || e.code === 'Enter') && keyAction && $('overlay').hidden && !window.AMO_BOARD.isOpen() && e.target === document.body) {
       e.preventDefault();
       keyAction.click();
     }

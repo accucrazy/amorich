@@ -1,0 +1,9 @@
+{
+  "name": "amorich-guestbook",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": "22.x" },
+  "dependencies": { "@google-cloud/firestore": "^7.11.0" }
+}

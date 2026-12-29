@@ -312,6 +312,27 @@
     scene.add(cake);
     spinners.push(sign);
 
+    /* 街坊留言板 */
+    const notice = new T.Group();
+    for (const x of [-1.05, 1.05]) mesh(cyl(0.09, 0.09, 1.5, 10), '#8A5A3C', x, 0.75, 0, notice);
+    mesh(box(2.8, 1.6, 0.16), '#8A5A3C', 0, 1.7, 0, notice);
+    mesh(box(3.0, 0.18, 0.34), '#862027', 0, 2.58, 0, notice);
+    const face = new T.Mesh(new T.PlaneGeometry(2.56, 1.36), new T.MeshBasicMaterial({
+      map: canvasTexture(512, 272, (g, w, h) => {
+        g.fillStyle = '#FFF4DE'; g.fillRect(0, 0, w, h);
+        for (const [x, y, c] of [[30, 150, '#FADBE2'], [190, 162, '#DCEBD6'], [350, 148, '#FFE59A']]) { g.fillStyle = c; g.fillRect(x, y, 130, 95); }
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#862027'; g.font = '900 76px "Noto Serif TC", serif'; g.fillText('街坊留言板', w / 2, 66);
+        g.fillStyle = '#3A2117'; g.font = '700 34px "Noto Sans TC", sans-serif'; g.fillText('點我留言', w / 2, 122);
+      }),
+    }));
+    face.position.set(0, 1.7, 0.09);
+    notice.add(face);
+    notice.position.set(4.2, 0.15, -1.2);
+    notice.rotation.y = -0.28;
+    notice.userData = { board: true };
+    scene.add(notice);
+
     /* 棋格 */
     D.SQUARES.forEach((s, i) => {
       const side = mat('#D8BC93');
@@ -483,7 +504,7 @@
       ray.setFromCamera(new T.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
       for (const hit of ray.intersectObjects(scene.children, true)) {
         for (let o = hit.object; o; o = o.parent) {
-          if (o.userData.npc !== undefined || o.userData.tile !== undefined) return onPick(o.userData);
+          if (o.userData.board || o.userData.npc !== undefined || o.userData.tile !== undefined) return onPick(o.userData);
         }
       }
     };
