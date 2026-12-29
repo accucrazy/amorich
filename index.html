@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿默大富翁 3D｜成為蛋糕大亨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="scene" aria-label="3D 棋盤"></canvas>
+<div id="floaters" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand"><span class="logo"><i>✻</i><b>Amo</b></span><h1>阿默大富翁</h1></div>
+  <div class="tools">
+    <button id="btn-view" type="button">視角：全景</button>
+    <button id="btn-speed" type="button">速度：一般</button>
+    <button id="btn-sound" type="button">音效：開</button>
+    <button id="btn-log" type="button">快報</button>
+    <button id="btn-help" type="button">玩法</button>
+    <button id="btn-restart" type="button">重新開局</button>
+  </div>
+</header>
+
+<div id="players" class="players"></div>
+
+<aside id="log-box" class="log-box">
+  <h2>街坊快報</h2>
+  <ol id="log"></ol>
+</aside>
+
+<section class="hud">
+  <div id="talk" class="talk" aria-live="polite" hidden>
+    <img id="talk-avatar" alt="">
+    <div class="bubble">
+      <div class="who" id="talk-who"></div>
+      <p id="talk-text"></p>
+      <button id="btn-more" type="button" hidden>再聊一句 ›</button>
+    </div>
+  </div>
+  <div id="turn-label" class="turn-label"></div>
+  <div id="actions" class="actions"></div>
+</section>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
